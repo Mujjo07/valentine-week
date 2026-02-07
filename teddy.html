@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Fonts + Emoji -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+
+<title>Teddy Day 🧸</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Fullscreen page */
+body, html {
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    font-family:'Poppins','Noto Color Emoji',sans-serif;
+    background: linear-gradient(180deg,#2c3e50,#3498db,#6dd5ed);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.page{
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.title{
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.gif-box img{
+    width:250px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+/* Envelope */
+.envelope{
+    width:260px;
+    height:160px;
+    background:#ff6f91;
+    border-radius:12px;
+    position:relative;
+    margin:20px 0;
+    cursor:pointer;
+    transition: transform 0.5s;
+}
+
+.envelope.open{
+    transform: scale(1.05);
+}
+
+.envelope::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#ff8fa3;
+    clip-path: polygon(0 0,100% 0,50% 60%);
+    border-radius:12px;
+}
+
+/* Letter sliding */
+.letter{
+    display:none;
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border-radius:18px;
+    padding:25px;
+    font-size:16px;
+    line-height:1.8;
+    margin-top:20px;
+    transform: translateY(50px);
+    opacity:0;
+    transition: all 0.8s ease-in-out;
+}
+
+.letter.show{
+    display:block;
+    transform: translateY(0);
+    opacity:1;
+}
+
+/* Next button center */
+.next-btn{
+    margin-top:30px;
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    background:#fff;
+    color:#ff6f91;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+    <div class="title">🧸 Teddy Day 🧸</div>
+
+    <!-- GIF above envelope -->
+    <div class="gif-box">
+        <img src="teddy.gif" alt="Teddy Day GIF">
+    </div>
+
+    <!-- Envelope -->
+    <div class="envelope" onclick="openEnvelope()"></div>
+
+    <!-- Letter -->
+    <div class="letter" id="letter">
+        Tahruu ❤️  
+        <br><br>
+        Hey Tahruu 🐻❤️  
+
+Tum meri life ka sabse soft aur cute part ho 💖  
+Jaise teddy hamesha hug deta hai, waise hi tum meri life ko comfort aur happiness se bhar deti ho 🫶🏻  
+Tum meri daily smile ka reason ho 😍  
+Tumhare bina life itni dull lagti hai… par tum aate hi sab bright ho jati ho ✨  
+Promise karta hoon, hamesha tumhe apne dil ke sabse soft corner me rakhoonga 💓  
+Aur hamesha tumhe tight hugs dene ka bhi 😘  
+        <br><br>
+        — Injeer💌
+    </div>
+
+    <!-- Next button -->
+    <button class="next-btn" onclick="nextPage('promise.html')">Next 💌</button>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+    <source src="music/love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Envelope open function
+function openEnvelope(){
+    const envelope = document.querySelector('.envelope');
+    const letter = document.getElementById('letter');
+    const music = document.getElementById('bgMusic');
+
+    envelope.classList.add('open');
+    letter.classList.add('show');
+
+    // Play music
+    if(music.paused){
+        music.play();
+        localStorage.setItem("musicPlaying","true");
+    }
+}
+
+// Next page function
+function nextPage(url){
+    const music = document.getElementById('bgMusic');
+    if(music.paused){
+        music.play();
+        localStorage.setItem("musicPlaying","true");
+    }
+    window.location.href = url;
+}
+</script>
+
+</body>
+</html>
